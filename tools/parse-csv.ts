@@ -1,5 +1,5 @@
 import { Effect, JSONSchema, Schema } from "effect";
-import { defineTool } from "executor:app";
+import { defineTool, type JsonObject } from "executor:app";
 
 const Row = Schema.Struct({
   name: Schema.NonEmptyString,
@@ -19,7 +19,7 @@ const decodeRow = Schema.decodeUnknown(Row);
 
 export default defineTool({
   description: "Parse and validate a CSV of people into typed rows",
-  input: JSONSchema.make(Input),
+  input: JSONSchema.make(Input) as unknown as JsonObject,
   async handler(raw) {
     const program = Effect.gen(function* () {
       const { csv, delimiter = "," } = yield* decodeInput(raw);
