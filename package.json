@@ -1,0 +1,7 @@
+{
+  "name": "example-tools",
+  "private": true,
+  "dependencies": {
+    "zod": "4.3.6"
+  }
+}
